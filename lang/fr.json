@@ -30,15 +30,28 @@
     "VillainBonus": "⚠️ Rappel : Ajoutez {bonus} Dés Bonus ({count} héros avec 2 Blessures Dramatiques)"
   },
 
+  "QOL.Advancements": {
+    "Title": "Avancements",
+    "Hint": "Suivez les avancements de ce personnage."
+  },
+
+  "QOL.Error": {
+    "ApproachActorMissing": "Impossible de trouver le personnage pour ce Jet d’Approche.",
+    "ApproachFieldMissing": "Le dialogue du Jet d’Approche ne contient pas le champ des dés bonus.",
+    "StaffilateSave": "Impossible d’enregistrer le compteur de Cinglées ; consultez la console.",
+    "AdvancementsSave": "Impossible d’enregistrer les avancements ; consultez la console.",
+    "AdvancementsInvalid": "Saisissez un nombre entier positif ou nul d’avancements."
+  },
+
   "QOL.Settings": {
     "EnableTracker": {
       "Name": "Piste d’Initiative",
-      "Hint": "Active la piste d’initiative personnalisée. Cette fonctionnalité gère les Relèves pendant les Séquences d’Action et les Séquences Dramatiques."
+      "Hint": "Ouvre le Combat Tracker du système, qui gère les Relèves pendant les combats."
     },
 
     "EnableWounds": {
       "Name": "Avertissement des Blessures Dramatiques",
-      "Hint": "Active l’avertissement lié aux Blessures Dramatiques. Cette fonctionnalité affiche un rappel dans la fenêtre de Jet d’Approche pour les héros, méchants ou monstres selon les Blessures Dramatiques subies par les personnages présents dans la scène. Note : le calcul se base sur les Blessures Dramatiques de tous les personnages de type « Héros » présents dans le monde."
+      "Hint": "Active l’avertissement lié aux Blessures Dramatiques dans les fenêtres de Jet d’Approche. Les bonus des méchants et des monstres comptent les Héros et Personnages joueurs ayant au moins deux Blessures Dramatiques dans tout le monde, pas seulement dans la scène active."
     },
 
     "EnableVillainSkillRank": {

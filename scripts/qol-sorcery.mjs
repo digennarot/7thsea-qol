@@ -1,78 +1,90 @@
-// ============================================================================
-// 7th Sea – QoL: Sorceryes (Localized)
-// ============================================================================
+import { nonNegativeInteger } from "./qol-state.mjs";
 
-Hooks.on("renderActorSheet", async (sheet, html, data) => {
-  const actor = sheet.actor;
+function saveFailed(error) {
+  console.error("7th Sea QOL | Saving the Staffilate counter failed.", error);
+  ui.notifications.error(game.i18n.localize("QOL.Error.StaffilateSave"));
+}
 
-  if (!["playercharacter", "hero"].includes(actor.type)) return;
+Hooks.on("renderActorSheetV2", (sheet, html) => {
+  const actor = sheet.document;
+  if (!sheet.isEditable || !["playercharacter", "hero"].includes(actor.type)) return;
 
-  const isSorte = actor.items.some(i =>
-    i.type === "sorcery" &&
-    i.system?.sorctype?.toLowerCase?.() === "sorte"
+  const hasSorte = actor.items.some(
+    (item) =>
+      item.type === "sorcery" && item.system?.sorctype?.toLowerCase?.() === "sorte",
   );
-  if (!isSorte) return;
+  if (!hasSorte) return;
 
-  const staffilate = actor.getFlag("7thsea-qol", "staffilate") ?? 0;
+  const list = html.querySelector(".tab.sorcery ol.items-list");
+  if (!list || html.querySelector(".qol-sorte-staffilate")) return;
 
-  const sorceryTab = html.find(".tab.sorcery");
-  if (!sorceryTab.length) return;
+  const block = document.createElement("section");
+  block.className = "qol-sorte-staffilate";
+  block.style.cssText = "margin-top:1rem;padding:0.5rem;border-top:1px solid #999";
 
-  if (sorceryTab.find(".qol-sorte-staffilate").length) return;
+  const title = document.createElement("h3");
+  title.textContent = game.i18n.localize("QOL.Sorte.Title");
+  block.append(title);
 
-  const title = game.i18n.localize("QOL.Sorte.Title");
-  const rulesSummary = game.i18n.localize("QOL.Sorte.Rules.Summary");
-  const rulesText = game.i18n.localize("QOL.Sorte.Rules.Text");
+  const controls = document.createElement("div");
+  controls.className = "staffilate-counter-wrapper";
+  controls.style.cssText = "display:flex;align-items:center;justify-content:center;gap:1rem";
 
-  const block = $(`
-    <div class="qol-sorte-staffilate" style="margin-top: 1rem; padding: 0.5rem; border-top: 1px solid #999;">
-      <h3 style="margin:0 0 0.5rem 0;">${title}</h3>
+  const counter = document.createElement("output");
+  counter.className = "staffilate-counter";
+  counter.style.cssText = "font-size:2em;font-weight:bold;width:60px;text-align:center";
+  counter.textContent = String(
+    nonNegativeInteger(actor.getFlag("7thsea-qol", "staffilate") ?? 0),
+  );
 
-      <div class="staffilate-counter-wrapper" 
-           style="display:flex; align-items:center; justify-content:center; gap:1rem;">
+  const decrement = document.createElement("button");
+  decrement.type = "button";
+  decrement.className = "staffilate-minus";
+  decrement.textContent = "−";
+  decrement.setAttribute("aria-label", `${game.i18n.localize("QOL.Sorte.Title")} −1`);
 
-        <button class="staffilate-minus" 
-                style="width:40px; height:40px; font-size:1.4em; font-weight:bold;">
-          –
-        </button>
+  const increment = document.createElement("button");
+  increment.type = "button";
+  increment.className = "staffilate-plus";
+  increment.textContent = "+";
+  increment.setAttribute("aria-label", `${game.i18n.localize("QOL.Sorte.Title")} +1`);
 
-        <div class="staffilate-counter" 
-             style="font-size:2em; font-weight:bold; width:60px; text-align:center;">
-          ${staffilate}
-        </div>
+  controls.append(decrement, counter, increment);
+  block.append(controls);
 
-        <button class="staffilate-plus" 
-                style="width:40px; height:40px; font-size:1.4em; font-weight:bold;">
-          +
-        </button>
-
-      </div>
-
-      <details style="margin-top:0.5rem;">
-        <summary style="cursor:pointer; font-weight:bold;">${rulesSummary}</summary>
-        <p style="margin-top:0.3rem; font-size: 0.9em;">
-          ${rulesText}
-        </p>
-      </details>
-    </div>
-  `);
-
-  const list = sorceryTab.find("ol.items-list");
+  const details = document.createElement("details");
+  const summary = document.createElement("summary");
+  summary.textContent = game.i18n.localize("QOL.Sorte.Rules.Summary");
+  const rules = document.createElement("p");
+  rules.textContent = game
+    .i18n.localize("QOL.Sorte.Rules.Text")
+    .replace(/<br\s*\/?>/gi, "\n")
+    .replace(/<\/?strong>/gi, "");
+  rules.style.whiteSpace = "pre-line";
+  details.append(summary, rules);
+  block.append(details);
   list.after(block);
 
-  const counterEl = block.find(".staffilate-counter");
+  let saving = false;
+  const changeCounter = async (delta) => {
+    if (saving) return;
+    saving = true;
+    decrement.disabled = true;
+    increment.disabled = true;
+    const previous = Number(counter.textContent) || 0;
+    const next = Math.max(0, previous + delta);
+    try {
+      await actor.setFlag("7thsea-qol", "staffilate", next);
+      counter.textContent = String(next);
+    } catch (error) {
+      saveFailed(error);
+    } finally {
+      saving = false;
+      decrement.disabled = false;
+      increment.disabled = false;
+    }
+  };
 
-  block.find(".staffilate-minus").on("click", async () => {
-    let value = parseInt(counterEl.text());
-    value = Math.max(0, value - 1);
-    counterEl.text(value);
-    await actor.setFlag("7thsea-qol", "staffilate", value);
-  });
-
-  block.find(".staffilate-plus").on("click", async () => {
-    let value = parseInt(counterEl.text());
-    value = value + 1;
-    counterEl.text(value);
-    await actor.setFlag("7thsea-qol", "staffilate", value);
-  });
+  decrement.addEventListener("click", () => changeCounter(-1));
+  increment.addEventListener("click", () => changeCounter(1));
 });

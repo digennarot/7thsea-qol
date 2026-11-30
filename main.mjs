@@ -44,16 +44,6 @@ Hooks.once("init", () => {
     type: Array,
     default: []
   });
-
-  game.settings.register("7thsea-qol", "enableVillainSkillRank", {
-  name: game.i18n.localize("QOL.Settings.EnableVillainSkillRank.Name"),
-  hint: game.i18n.localize("QOL.Settings.EnableVillainSkillRank.Hint"),
-  scope: "world",
-  config: true,
-  type: Boolean,
-  default: true
-});
-
 });
 
 // ============================================================================
@@ -75,23 +65,19 @@ Hooks.once("ready", () => {
 // ============================================================================
 Hooks.on("renderActorDirectory", (app, html) => {
   if (!game.settings.get("7thsea-qol", "enableTracker")) return;
+  const root = html?.querySelector ? html : app.element;
+  const header = root?.querySelector(".directory-header") ?? root;
+  if (!header || header.querySelector("[data-qol-open-combat]")) return;
 
-  const jq = $(html);
-
-  if (jq.find(".open-initiative-tracker").length) return;
-
-  const btn = $(`
-    <button class="open-initiative-tracker">
-      <i class="fa-solid fa-fire"></i> ${game.i18n.localize("QOL.Tracker.Open")}
-    </button>
-  `);
-
-  const toolboxRow = jq.find(".header-actions.action-buttons.flexrow").eq(1);
-  toolboxRow.after(btn);
-
-  btn.on("click", () => {
-    game.qol7thsea.tracker.render(true);
-  });
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "open-initiative-tracker";
+  button.dataset.qolOpenCombat = "true";
+  const icon = document.createElement("i");
+  icon.className = "fa-solid fa-fire";
+  button.append(icon, document.createTextNode(` ${game.i18n.localize("QOL.Tracker.Open")}`));
+  button.addEventListener("click", () => game.qol7thsea.tracker.render());
+  header.append(button);
 });
 
 // ============================================================================
@@ -112,78 +98,6 @@ Hooks.on("closeSettingsConfig", () => {
 
   ui.notifications.info("7th Sea QOL: reloading the world to apply the changes…");
   window.location.reload();
-});
-
-Hooks.on("renderChatMessage", (message, html) => {
-  const btn = html.find(".initiative-tracker-add");
-  if (!btn.length) return;
-
-  btn.on("click", async ev => {
-    ev.preventDefault();
-
-    const actorId = ev.currentTarget.dataset.actor;
-    const raises = parseInt(ev.currentTarget.dataset.raise) || 0;
-
-    const actor = game.actors.get(actorId);
-    if (!actor) return;
-
-    const type = actor.type;
-
-    if (type === "playercharacter" || type === "hero") {
-      await actor.update({ "system.initiative": raises });
-    }
-    else if (type === "villain" || type === "monster") {
-      await actor.setFlag("svnsea2e", "initiative", raises);
-    }
-    else if (type === "brute") {
-      await actor.update({ "system.traits.strength.value": raises });
-    }
-
-    ui.notifications.info(
-        game.i18n.format("QOL.Tracker.InitiativeSet", {
-        name: actor.name,
-        value: raises
-    })
-);
-
-  });
-});
-
-Hooks.on("updateActor", (actor, data) => {
-  const tracker = game.qol7thsea?.tracker;
-  if (!tracker) return;
-
-  if (tracker.rendered && tracker.trackedActors.includes(actor.id)) {
-  tracker.render(false);
-  }
-});
-
-// Villan abilitiy score
-Hooks.on("renderActorSheet", (sheet, html, data) => {
-  const actor = sheet.actor;
-  if (actor.type !== "villain") return;
-
-  if (!game.settings.get("7thsea-qol", "enableVillainSkillRank")) return;
-
-  const strength = actor.system?.traits?.strength?.value ?? 0;
-  const skillRank = Math.ceil(strength / 2);
-
-  const villainyField = html.find(".villanyrank");
-  if (!villainyField.length) return;
-
-  if (html.find(".qol-villain-skillrank").length) return;
-
-  const label = game.i18n.format("QOL.Villain.SkillRank.Label", { value: skillRank });
-  const description = game.i18n.localize("QOL.Villain.SkillRank.Description");
-
-  const tip = $(`
-    <div class="qol-villain-skillrank" style="margin-top: 4px; margin-left: 4px; font-size: 14px">
-      ${label}<br>
-      <em style="font-size: 10px">${description}</em>
-    </div>
-  `);
-
-  villainyField.closest(".form-group").after(tip);
 });
 
 

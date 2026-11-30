@@ -30,15 +30,28 @@
     "VillainBonus": "⚠️ Reminder: Add {bonus} Bonus Dice ({count} heroes with 2 Dramatic Wounds)"
   },
 
+  "QOL.Advancements": {
+    "Title": "Advancements",
+    "Hint": "Track this character's Advancements."
+  },
+
+  "QOL.Error": {
+    "ApproachActorMissing": "The actor for this Approach Roll could not be found.",
+    "ApproachFieldMissing": "The Approach Roll dialog is missing its bonus-dice field.",
+    "StaffilateSave": "The Staffilate counter could not be saved; see the console.",
+    "AdvancementsSave": "Advancements could not be saved; see the console.",
+    "AdvancementsInvalid": "Enter a non-negative whole number of Advancements."
+  },
+
   "QOL.Settings": {
     "EnableTracker": {
       "Name": "Initiative Tracker",
-      "Hint": "Enables the custom initiative tracker. This feature manages Raises during Action Sequences and Dramatic Sequences."
+      "Hint": "Opens the system Combat Tracker, which manages Raises during combat."
     },
 
     "EnableWounds": {
       "Name": "Dramatic Wounds Warning",
-      "Hint": "Enables the Dramatic Wounds warning. This feature displays a notice in the Approach Roll dialog for heroes, villains, or monsters based on the Dramatic Wounds suffered by actors in the scene. Note: the warning is calculated using the Dramatic Wounds of all actors of type \"Player\" present in the world."
+      "Hint": "Enables the Dramatic Wounds warning in Approach Roll dialogs. Villain and Monster bonuses count Heroes and Player Characters with at least two Dramatic Wounds across the world, not just the active scene."
     },
 
     "EnableVillainSkillRank": {

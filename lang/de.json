@@ -30,15 +30,28 @@
     "VillainBonus": "⚠️ Hinweis: Füge {bonus} Bonuswürfel hinzu ({count} Helden mit 2 Dramatischen Wunden)"
   },
 
+  "QOL.Advancements": {
+    "Title": "Steigerungen",
+    "Hint": "Verfolge die Steigerungen dieses Charakters."
+  },
+
+  "QOL.Error": {
+    "ApproachActorMissing": "Der Charakter für diesen Wurf der Vorgehensweise wurde nicht gefunden.",
+    "ApproachFieldMissing": "Im Dialog für den Wurf der Vorgehensweise fehlt das Bonuswürfelfeld.",
+    "StaffilateSave": "Die Peitschenhiebe konnten nicht gespeichert werden; siehe Konsole.",
+    "AdvancementsSave": "Die Steigerungen konnten nicht gespeichert werden; siehe Konsole.",
+    "AdvancementsInvalid": "Gib eine nicht negative ganze Zahl für Steigerungen ein."
+  },
+
   "QOL.Settings": {
     "EnableTracker": {
       "Name": "Initiative-Tracker",
-      "Hint": "Aktiviert den benutzerdefinierten Initiative-Tracker. Diese Funktion verwaltet Steigerungen während Aktionssequenzen und Dramatischen Sequenzen."
+      "Hint": "Öffnet den Combat Tracker des Systems, der Steigerungen im Kampf verwaltet."
     },
 
     "EnableWounds": {
       "Name": "Warnung für Dramatische Wunden",
-      "Hint": "Aktiviert die Warnung für Dramatische Wunden. Diese Funktion zeigt einen Hinweis im Fenster für den Wurf der Vorgehensweise an, basierend auf den Dramatischen Wunden der Helden, Schurken oder Monster in der Szene. Hinweis: Die Berechnung basiert auf den Dramatischen Wunden aller Charaktere des Typs „Held“ in der Welt."
+      "Hint": "Aktiviert die Warnung für Dramatische Wunden in Vorgehenswürfen. Boni für Schurken und Monster zählen Helden und Spielercharaktere mit mindestens zwei Dramatischen Wunden in der ganzen Welt, nicht nur in der aktiven Szene."
     },
 
     "EnableVillainSkillRank": {

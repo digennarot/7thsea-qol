@@ -30,15 +30,28 @@
     "VillainBonus": "⚠️ Recordatorio: Añade {bonus} Dados de Bonificación ({count} héroes con 2 Heridas Dramáticas)"
   },
 
+  "QOL.Advancements": {
+    "Title": "Avances",
+    "Hint": "Registra los avances de este personaje."
+  },
+
+  "QOL.Error": {
+    "ApproachActorMissing": "No se pudo encontrar el personaje de esta Tirada de Enfoque.",
+    "ApproachFieldMissing": "Falta el campo de dados de bonificación en el diálogo de Tirada de Enfoque.",
+    "StaffilateSave": "No se pudo guardar el contador de Azotes; consulta la consola.",
+    "AdvancementsSave": "No se pudieron guardar los avances; consulta la consola.",
+    "AdvancementsInvalid": "Introduce un número entero no negativo de avances."
+  },
+
   "QOL.Settings": {
     "EnableTracker": {
       "Name": "Pista de Iniciativa",
-      "Hint": "Activa la pista de iniciativa personalizada. Esta función gestiona las Alzadas durante las Secuencias de Acción y las Secuencias Dramáticas."
+      "Hint": "Abre el Combat Tracker del sistema, que gestiona las Alzadas durante el combate."
     },
 
     "EnableWounds": {
       "Name": "Aviso de Heridas Dramáticas",
-      "Hint": "Activa el aviso de Heridas Dramáticas. Esta función muestra un recordatorio en la ventana de Tirada de Enfoque para héroes, villanos o monstruos según las Heridas Dramáticas sufridas por los personajes presentes en la escena. Nota: el cálculo se basa en las Heridas Dramáticas de todos los personajes de tipo «Héroe» presentes en el mundo."
+      "Hint": "Activa el aviso de Heridas Dramáticas en las ventanas de Tirada de Enfoque. Los bonificadores de Villanos y Monstruos cuentan a los Héroes y Personajes jugadores con al menos dos Heridas Dramáticas en todo el mundo, no solo en la escena activa."
     },
 
     "EnableVillainSkillRank": {

@@ -16,23 +16,10 @@ If you want to support my work, feel free to buy me a coffe
 ## Features
 
 ### **Initiative Tracker**
-A custom, resizable, and draggable initiative tracker designed around 7th Sea’s Raise‑based action economy.
-
-- Track **Player Characters**, **Heroes**, **Villains**, **Monsters**, and **Brutes**
-- Add actors via drag‑and‑drop from the sidebar or sheets
-- Modify initiative values with +1 / −1 buttons
-- Automatic sorting (non‑Brutes first, Brutes last)
-- Reset options:
-- Fully localized UI
-
-<p align="center"> <img src="img/tracker_1.png" width="300"> <img src="img/tracker_3.png" width="300"> <img src="img/tracker_2.png" width="300"> </p>
+The directory button opens the system Combat Tracker. Initiative and Raises remain owned by `svnsea2e`; this module does not keep a second actor list or write Raises to actor traits.
 
 ### **Chat Integration for Initiative**
-The module wires the “Add to Initiative” button in roll messages directly into the tracker logic.
-
-- Uses the actor and raise data embedded in the chat card
-- Automatically refreshes the tracker when a tracked actor is updated
-- Localizable notification messages
+The system handles the “Add to Initiative” chat action. This module deliberately does not register a second click handler.
 
 ### **Dramatic Wounds Helpers**
 The module provides small but impactful helpers around **Dramatic Wounds**, aimed at clarity rather than automation overload.
@@ -45,19 +32,10 @@ The module provides small but impactful helpers around **Dramatic Wounds**, aime
 <p align="center"> <img src="img/dramatic_wounds_3.png" width="300"> </p>
 
 ### **Villain Skill Rank Helper**
-A small but extremely useful enhancement for Villain sheets.
-The module automatically displays the Skill Rank derived from the Villain’s Strength
-No data is modified on the actor
-
-- Fully localized
-- Can be enabled/disabled from module settings
-- Updates automatically when the sheet is rendered
-
-<p align="center"> <img src="img/Villan_Ability_1.png" width="500"> </p>
+The system already derives and displays Villain Skill Rank. This module does not add a duplicate sheet field.
 
 ### **Enhanced Description Rendering (UUID Links & Inline Rolls)**
-The 7th Sea 2E system does not enrich item descriptions by default, meaning UUID links and inline rolls appear as plain text.
-This module adds a safe, non‑intrusive enhancement layer that:
+The system enriches item descriptions in chat. This module also enriches editable sheet description blocks when those blocks are present, without changing stored data:
 
 - Converts @UUID[…] references into clickable links
 - Enables inline rolls ([[1d10]]) inside item descriptions
@@ -103,7 +81,7 @@ Paste this URL into Foundry’s “Install Module” dialog:
 [http://github.com/LuckyFrico/7thsea-qol/releases/latest/download/module.json](https://github.com/LuckyFrico/7thsea-qol/releases/latest/download/module.json)
 
 ## Compatibility
-Foundry VTT: 
+Requires Foundry VTT 14 and `svnsea2e` 5.7.2 or newer. Runtime verification against Foundry 14.370 is pending; the manifest will declare a verified build only after the clean-world smoke test passes.
 
 ![Dynamic JSON Badge](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fgithub.com%2FLuckyFrico%2F7thsea-qol%2Freleases%2Flatest%2Fdownload%2Fmodule.json&query=compatibility.minimum&style=for-the-badge&logo=foundryvirtualtabletop&label=Fondry%20Minimum%20Version&color=orange)
 ![Dynamic JSON Badge](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fgithub.com%2FLuckyFrico%2F7thsea-qol%2Freleases%2Flatest%2Fdownload%2Fmodule.json&query=compatibility.verified&style=for-the-badge&logo=foundryvirtualtabletop&label=Fondry%20Verified%20Version&color=orange)
@@ -112,3 +90,7 @@ Foundry VTT:
 
 System: 
 [7th Sea Second Edition (Unofficial)](https://foundryvtt.com/packages/svnsea2e)
+
+## Development checks
+
+Run the focused state tests with `node --test tests/qol-state.test.mjs`. A clean Foundry 14.370 world is still required to verify the manifest's `compatibility.verified` value.

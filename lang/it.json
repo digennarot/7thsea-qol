@@ -30,14 +30,27 @@
     "VillainBonus": "⚠️ Attenzione: aggiungere {bonus} Dadi Bonus ({count} eroi con 2 Ferite Drammatiche)"
   },
 
+  "QOL.Advancements": {
+    "Title": "Avanzamenti",
+    "Hint": "Tieni traccia degli Avanzamenti del personaggio."
+  },
+
+  "QOL.Error": {
+    "ApproachActorMissing": "Non è stato possibile trovare l'attore del Tiro di Approccio.",
+    "ApproachFieldMissing": "Nel dialogo del Tiro di Approccio manca il campo dei dadi bonus.",
+    "StaffilateSave": "Impossibile salvare il contatore delle Staffilate; controlla la console.",
+    "AdvancementsSave": "Impossibile salvare gli Avanzamenti; controlla la console.",
+    "AdvancementsInvalid": "Inserisci un numero intero non negativo di Avanzamenti."
+  },
+
   "QOL.Settings": {
     "EnableTracker": {
       "Name": "Tracker Iniziativa",
-      "Hint": "Attiva il tracker iniziativa personalizzato. Questa funzione permette la gestione degli incrementi durante le Sequenze d'Azione e le Sequenze Drammatiche"
+      "Hint": "Apre il Combattimento del sistema, che gestisce gli Incrementi durante il combattimento."
     },
     "EnableWounds": {
       "Name": "Avviso Ferite Drammatiche",
-      "Hint": "Attiva l'avviso per le Ferite Drammatiche. Questa funzione genera un avviso nel dialogo del Tiro di Approccio per personaggi, malvagi o mostri in base alle ferite drammatiche subite dagli attori nella scena. Attenzione l'avviso si basa sulle ferite drammatiche di tutti gli attori di tipo \"Giocatore\" presenti all'interno del mondo"
+      "Hint": "Attiva l'avviso per le Ferite Drammatiche nei dialoghi dei Tiri di Approccio. I bonus di Malvagi e Mostri contano Eroi e Personaggi giocanti con almeno due Ferite Drammatiche in tutto il mondo, non solo nella scena attiva."
     },
     "EnableVillainSkillRank": {
       "Name": "Grado Abilità del Malvagio",
